@@ -1,0 +1,9 @@
+{
+  "short_name": "LumaFix",
+  "name": "LumaFix - Smart Campus IT Helpdesk",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
+  "icons": []
+}

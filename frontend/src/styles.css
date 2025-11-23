@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --bg: #f8fafc;
+  --primary: #4f46e5;
+  --secondary: #06b6d4;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%) fixed;
+  color: #22223b;
+}
+
+.glass {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(79,70,229,0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 32px rgba(79,70,229,0.08);
+}
+
+.btn-glow {
+  box-shadow: 0 0 18px rgba(6,182,212,0.18), 0 0 32px rgba(79,70,229,0.12);
+  background: linear-gradient(90deg, #4f46e5 60%, #06b6d4 100%);
+  color: #fff;
+}
