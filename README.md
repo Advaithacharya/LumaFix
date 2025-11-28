@@ -1,149 +1,143 @@
-# LumaFix
+# LumaFix - Smart Campus IT Helpdesk System
 
-Smart Campus IT Helpdesk — AI-powered issue reporting and support for universities.
-
-This repository contains:
-- backend/ — Node.js (Express) API with MongoDB, Socket.io, email, uploads, cron jobs, and tests
-- frontend/ — Vite + React SPA (TailwindCSS, react-query, socket.io-client, PWA)
-- docker-compose.yml — Local development stack (MongoDB, Redis, backend, frontend)
-
-## Quickstart (no Docker)
-
-1) Copy envs (edit as needed):
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
-
-- In `backend/.env`, set `MONGO_URI` (local or Atlas), `CORS_ORIGIN` (e.g. http://localhost:5173).
-- Optionally set `ADMIN_EMAIL` and `ADMIN_PASS` to create a custom admin during seeding.
-
-2) Install deps and run dev servers in two terminals:
-
-```bash
-cd backend && npm install && npm run dev
-# in another terminal
-cd frontend && npm install && npm run dev
-```
-
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:4000
-
-3) Seed data (creates admin + sample users/reports):
-
-```bash
-cd backend && npm run seed
-```
-
-Credentials:
-- admin@example.com / AdminPass123
-
-## Manual (without Docker)
-
-Prereqs: Node 18+, npm, MongoDB 6+, Redis (optional).
-
-Backend:
-```bash
-cd backend
-cp .env.example .env
-npm install
-npm run dev
-```
-Frontend:
-```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev
-```
-
-## Environment Variables
-
-Backend `.env`:
-- PORT=4000
-- MONGO_URI=mongodb://mongodb:27017/lumafix
-- JWT_SECRET=change-me
-- JWT_EXPIRES_IN=15m
-- REFRESH_TOKEN_SECRET=change-me-refresh
-- REFRESH_TOKEN_EXPIRES_IN=7d
-- CORS_ORIGIN=http://localhost:5173
-- EMAIL_DRIVER=local
-- SMTP_HOST=localhost
-- SMTP_PORT=1025
-- SMTP_USER=
-- SMTP_PASS=
-- FROM_EMAIL="LumaFix <no-reply@lumafix.local>"
-- ENABLE_TWILIO=false
-- TWILIO_SID=
-- TWILIO_AUTH=
-- TWILIO_FROM=
-- ENABLE_S3=false
-- S3_ENDPOINT=
-- S3_REGION=
-- S3_BUCKET=
-- S3_ACCESS_KEY=
-- S3_SECRET_KEY=
-- OPENAI_API_KEY= # TODO if using AI features
-- REMINDER_INTERVAL_MIN=30
-- SLA_THRESHOLDS="{\"low\":72,\"medium\":48,\"high\":24}"
-
-Frontend `.env`:
-- VITE_API_BASE=http://localhost:4000
-- VITE_WS_BASE=ws://localhost:4000
-- VITE_APP_NAME=LumaFix
-- VITE_ENABLE_PUSH=false
-
-## Scripts
-
-Backend:
-- `npm run dev` — start with nodemon
-- `npm start` — start production
-- `npm test` — run Jest tests
-- `npm run seed` — seed database
-
-Frontend:
-- `npm run dev` — Vite dev server
-- `npm run build` — production build
-- `npm test` — Vitest
+LumaFix is a comprehensive IT helpdesk solution designed for campus environments. It enables instant issue reporting and resolution with user-friendly interfaces, real-time alerts, and automated notifications. The system supports three user roles: Admin, IT Staff, and Reporter (students, lecturers, and other staff).
 
 ## Features
-- JWT auth with refresh tokens (httpOnly cookies)
-- Role-based access: admin, it, reporter
-- Email credential delivery (Nodemailer)
-- Real-time notifications (Socket.io)
-- Image uploads (multer) — local in dev, S3-compatible in prod (presigned route provided)
-- PWA with offline submit and push-ready hooks
-- Cron jobs for reminders and SLA monitoring
-- Optional Twilio SMS/voice (feature-flagged)
-- Tests: Jest (backend), Vitest (frontend)
 
-## Deployment
-- Provide env vars via secrets
-- Force HTTPS at proxy/load balancer layer (notes in backend README)
-- GitHub Actions workflow included to install, lint, and test
+- **Role-Based Access Control**: Secure login for Admin, IT Staff, and Reporters.
+- **Instant Issue Reporting**: Reporters can submit IT issues with details, photos, and priority levels.
+- **Automated Alerts**: Voice calls to IT Staff via Twilio for unresolved issues, repeating every 30 minutes.
+- **Real-Time Updates**: Socket.io integration for live notifications.
+- **Email Notifications**: Password resets and user credentials sent via email.
+- **Dashboard Management**: Role-specific dashboards for viewing and managing reports.
+- **Profile Management**: Users can update personal information and reset passwords.
+- **Forgot Password**: Secure password recovery via email.
 
-## Security
-- Helmet, CORS, validation, rate limiting on auth endpoints
-- Sanitization for inputs
-- Passwords hashed with bcrypt
+## Tech Stack
 
-## Seed Data
-- One admin: admin@example.com / AdminPass123
-- A couple of IT users + reporters
-- Sample reports with photos
+### Backend
+- **Node.js** with **Express.js**
+- **MongoDB** with **Mongoose**
+- **Twilio** for voice alerts
+- **Nodemailer** for email services
+- **Socket.io** for real-time communication
+- **AWS S3** for file uploads
+- **JWT** for authentication
+- **Rate Limiting** and security middleware
 
-## Where to configure providers
-- Email: backend/.env (SMTP settings)
-- Twilio: backend/.env (ENABLE_TWILIO=true + creds)
-- OpenAI: backend/.env (OPENAI_API_KEY)
-- S3: backend/.env (ENABLE_S3=true + S3 details)
+### Frontend
+- **React** with **Vite**
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- **React Query** for data fetching
+- **React Router** for navigation
 
-## Repo Structure
-- backend/
-- frontend/
-- uploads/
-- .github/workflows/
-- docker-compose.yml
-- README.md
-- LICENSE
+## Installation
+
+### Prerequisites
+- Node.js >= 18
+- MongoDB (local or cloud instance)
+- AWS S3 bucket (for file uploads)
+- Twilio account (for voice calls)
+- Email service (e.g., Gmail SMTP for Nodemailer)
+
+### Backend Setup
+1. Navigate to the `backend` directory:
+   ```bash
+   cd backend
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file with the following variables:
+   ```
+   PORT=4000
+   MONGO_URI=mongodb://localhost:27017/lumafix
+   JWT_SECRET=your_jwt_secret
+   CORS_ORIGIN=http://localhost:5173
+   TWILIO_ACCOUNT_SID=your_twilio_sid
+   TWILIO_AUTH_TOKEN=your_twilio_token
+   TWILIO_PHONE_NUMBER=your_twilio_number
+   EMAIL_HOST=smtp.gmail.com
+   EMAIL_PORT=587
+   EMAIL_USER=your_email@gmail.com
+   EMAIL_PASS=your_email_password
+   AWS_ACCESS_KEY_ID=your_aws_key
+   AWS_SECRET_ACCESS_KEY=your_aws_secret
+   AWS_REGION=your_aws_region
+   S3_BUCKET_NAME=your_s3_bucket
+   ```
+
+4. Seed the database (optional):
+   ```bash
+   npm run seed
+   ```
+
+5. Start the backend server:
+   ```bash
+   npm run dev
+   ```
+
+### Frontend Setup
+1. Navigate to the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+The application will be available at `http://localhost:5173`.
+
+## Usage
+
+1. **Landing Page**: Visit the landing page and click "Login" or "Report an Issue".
+2. **Login**: Enter credentials provided by the Admin or IT Staff.
+3. **Admin Dashboard**: Manage IT Staff, view all reports, and update profile.
+4. **IT Staff Dashboard**: View assigned reports, manage reporters, and update profile.
+5. **Reporter Dashboard**: View personal reports, create new issues, and trigger alerts.
+
+## API Documentation
+
+The backend provides RESTful APIs for all operations. Key endpoints include:
+- `/api/auth/login` - User login
+- `/api/reports` - Report management
+- `/api/users` - User management (Admin/IT only)
+- `/api/notifications` - Notification handling
+
+## Testing
+
+Run tests for both backend and frontend:
+```bash
+# Backend
+cd backend && npm test
+
+# Frontend
+cd frontend && npm test
+```
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit changes.
+4. Push to the branch.
+5. Open a Pull Request.
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contact
+
+For questions or support, please contact the development team.

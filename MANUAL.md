@@ -1,261 +1,134 @@
-# LumaFix - User and Development Manual
+# LumaFix User Manual
 
-## Overview
+## Introduction
 
-LumaFix is a facility maintenance reporting system that connects reporters (students, faculty, staff) with IT personnel for efficient issue resolution in educational institutions.
+LumaFix is a smart campus IT helpdesk system designed to streamline issue reporting and resolution. This manual provides step-by-step instructions for using the system based on user roles: Admin, IT Staff, and Reporter.
 
-## Quick Setup
+## Getting Started
 
-### Prerequisites
-- Node.js 18+
-- MongoDB 6+
-- npm or yarn
+### Accessing the System
+1. Visit the LumaFix landing page.
+2. Click "Login" or "Report an Issue" to proceed to the login page.
 
-### Installation
-```bash
-git clone <repository-url>
-cd lumafix
+### User Roles
+- **Admin**: Manages IT Staff, views all reports, and oversees system settings.
+- **IT Staff**: Handles assigned reports, manages reporters, and resolves issues.
+- **Reporter**: Students, lecturers, or staff who report IT issues.
 
-# Backend setup
-cd backend
-npm install
-npm run seed
+## Admin Guide
 
-# Frontend setup
-cd ../frontend
-npm install
-```
+### Login as Admin
+1. Enter your admin credentials on the login page.
+2. Click "Sign In".
 
-### Environment Variables
-Create `.env` files in both backend and frontend directories.
+### Dashboard Overview
+- View all reports, their statuses, and progress.
+- Manage IT Staff: Register new IT Staff members.
+- Access detailed report information.
 
-**Backend .env:**
-```
-NODE_ENV=development
-PORT=4000
-MONGODB_URI=mongodb://localhost:27017/lumafix
-JWT_SECRET=your-secret-key-here
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-app-password
-```
+### Managing IT Staff
+1. From the dashboard, navigate to "Manage IT Staff".
+2. Add new IT Staff by providing their details (name, email, phone).
+3. IT Staff will receive login credentials via email.
 
-**Frontend .env:**
-```
-VITE_API_URL=http://localhost:4000
-```
+### Viewing Reports
+1. Click on any report to view details.
+2. Update report status as needed.
 
-### Running the Application
-```bash
-# Terminal 1 - Backend
-cd backend && npm run dev
+### Profile Management
+1. Go to "Profile" to set name, phone number, and reset password.
+2. Use "Settings" for additional configurations.
+3. Click "Logout" when done.
 
-# Terminal 2 - Frontend
-cd frontend && npm run dev
-```
+## IT Staff Guide
 
-Access at: http://localhost:5173
+### Login as IT Staff
+1. Use credentials provided by the Admin.
+2. Click "Sign In".
 
-## User Roles and Credentials
+### Dashboard Overview
+- **Assigned Tickets**: View all reports assigned to you and their statuses.
+- **Register Reporter**: Manage students and staff who can report issues.
 
-### Admin
-- **Email:** admin@example.com
-- **Password:** AdminPass123
-- **Capabilities:** Full system access, user management, system statistics
+### Managing Reporters
+1. Navigate to "Register Reporter".
+2. Add new reporters by providing their details.
+3. Reporters will receive login credentials via email.
 
-### IT Personnel (Sample)
-- **Email:** it1@example.com
-- **Password:** ITPass123
-- **Capabilities:** Manage assigned reports, register/delete reporters, update report status
+### Handling Reports
+1. View assigned reports in the "Assigned Tickets" section.
+2. Click on a report to view details.
+3. Update status: Open → In Progress → Resolved → Closed.
 
-### Reporter (Sample)
-- **Email:** reporter@example.com
-- **Password:** ReporterPass123
-- **Capabilities:** Create reports, view own reports, access IT contact directory
+### Profile Management
+1. Go to "Profile" to set name, phone number, profile photo, and reset password.
+2. Use "Settings" for configurations.
+3. Click "Logout" when done.
 
-## User Workflows
+## Reporter Guide
 
-### Reporter Workflow
-1. **Login** with reporter credentials
-2. **Create Report:**
-   - Fill building, department, room, description
-   - Select priority (Low/Medium/High)
-   - Assign to IT personnel from dropdown
-   - Upload photo (optional)
-   - Submit report
-3. **View Reports:** See all submitted reports with status
-4. **IT Contact Directory:** Access IT personnel contact information
+### Login as Reporter
+1. Use credentials provided by IT Staff or Admin.
+2. Click "Sign In".
 
-### IT Personnel Workflow
-1. **Login** with IT credentials
-2. **View Dashboard:**
-   - See assigned reports
-   - Register new reporters
-   - Manage existing reporters (delete)
-3. **Update Report Status:**
-   - Change status: open → in_progress → resolved → closed
-   - Status changes are logged in history
-4. **Real-time Notifications:** Receive instant updates for new assignments
+### Dashboard Overview
+- **My Reports**: View all your submitted reports.
+- **IT Staff Details**: See contact information for all IT Staff.
 
-### Admin Workflow
-1. **Login** with admin credentials
-2. **System Overview:**
-   - View statistics (total users, reports, etc.)
-   - See all reports across the system
-   - Manage users (view only - cannot reassign reports)
-3. **User Management:** View all system users
+### Submitting a New Report
+1. Click "New Report".
+2. Fill in details:
+   - Building, Department, Room, PC Number
+   - Description of the issue
+   - Upload photos (optional)
+   - Select priority: Low, Medium, High
+   - Choose the IT Staff to assign
+3. Click "Submit".
 
-## API Endpoints
+### Triggering Alerts
+1. For unresolved reports, click "Call IT" to alert the assigned IT Staff.
+2. This initiates a voice call to the IT Staff's phone number via Twilio.
+3. Calls repeat every 30 minutes until the issue is resolved.
 
-### Authentication
-- `POST /auth/login` - Login user
-- `POST /auth/logout` - Logout user
-- `POST /auth/forgot-password` - Request password reset
-- `POST /auth/reset-password` - Reset password
+### Resolving Issues
+1. When the issue is fixed, click the "Fixed" button on the report.
+2. This stops the automated alerts.
 
-### Reports
-- `GET /reports` - Get user's reports
-- `POST /reports` - Create new report
-- `GET /reports/:id` - Get report details
-- `PATCH /reports/:id/status` - Update report status (IT only)
-- `GET /reports/it-personnel` - Get IT personnel list (for assignment)
+### Viewing IT Staff Information
+- On the right side of the dashboard, view IT Staff details including phone numbers.
+- Manually call IT Staff if needed.
 
-### Admin
-- `GET /admin/stats` - System statistics
-- `GET /admin/reports` - All reports
-- `GET /admin/users` - All users
+## Password Recovery
 
-### IT
-- `GET /it/reports` - Assigned reports
-- `PATCH /it/reports/:id/status` - Update report status
-- `GET /it/reporters` - List reporters
-- `DELETE /it/reporters/:id` - Delete reporter
-- `POST /it/ai/register-reporters` - Bulk register reporters
+### Forgot Password
+1. On the login page, click "Forgot Password".
+2. Enter your registered email address.
+3. Click "Get Reset Link".
+4. Check your email for the reset link.
+5. Follow the link to reset your password.
 
-### Settings
-- `GET /settings` - Get user settings
-- `PUT /settings` - Update settings
+## Automated Features
 
-## Database Schema
+### Voice Alerts
+- When a report is submitted or "Call IT" is clicked, Twilio initiates a call to the IT Staff.
+- Message: "You have a new IT report assigned. Please check your dashboard."
+- For reminders: "Reminder: You have an unresolved IT report. Please check your dashboard."
+- Calls repeat every 30 minutes until resolved.
 
-### User Model
-```javascript
-{
-  name: String,
-  email: String (unique),
-  phone: String,
-  profession: String,
-  zone: String,
-  role: String (admin/it/reporter),
-  passwordHash: String,
-  active: Boolean,
-  createdAt: Date,
-  updatedAt: Date
-}
-```
-
-### Report Model
-```javascript
-{
-  reporterId: ObjectId,
-  itAssignedId: ObjectId,
-  building: String,
-  department: String,
-  room: String,
-  description: String,
-  priority: String,
-  status: String (open/in_progress/resolved/closed),
-  photoUrl: String,
-  history: [{
-    action: String,
-    text: String,
-    byUserId: ObjectId,
-    timestamp: Date
-  }],
-  createdAt: Date,
-  updatedAt: Date
-}
-```
-
-## Development Notes
-
-### Tech Stack
-- **Backend:** Node.js, Express, MongoDB, Socket.io
-- **Frontend:** React, Vite, Tailwind CSS
-- **Authentication:** JWT
-- **Real-time:** Socket.io
-- **File Upload:** Multer
-
-### Key Features Implemented
-- Role-based authentication and authorization
-- Real-time updates with Socket.io
-- File upload for report photos
-- Email notifications for new user credentials
-- Responsive design with glassmorphism theme
-- Comprehensive API with proper error handling
-
-### Security Features
-- Password hashing with bcrypt
-- JWT authentication with expiration
-- Role-based middleware protection
-- Input validation and sanitization
-- CORS configuration
-
-### Testing
-```bash
-# Backend tests
-cd backend && npm test
-
-# Frontend tests
-cd frontend && npm test
-```
-
-### Building for Production
-```bash
-# Backend
-cd backend && npm run build
-
-# Frontend
-cd frontend && npm run build
-```
+### Email Notifications
+- New users receive login credentials via email.
+- Password reset links are sent via email.
 
 ## Troubleshooting
 
 ### Common Issues
+- **Login Problems**: Ensure credentials are correct. Use "Forgot Password" if needed.
+- **Report Not Submitting**: Check all required fields and internet connection.
+- **Alerts Not Working**: Verify IT Staff phone numbers in profiles.
 
-**Database Connection Error:**
-- Ensure MongoDB is running
-- Check MONGODB_URI in .env
+### Contact Support
+If issues persist, contact your Admin or IT Staff for assistance.
 
-**Socket.io Not Working:**
-- Check CORS settings
-- Verify Socket.io server configuration
+## Conclusion
 
-**File Upload Issues:**
-- Check uploads directory permissions
-- Verify Multer configuration
-
-**Email Not Sending:**
-- Verify SMTP credentials in .env
-- Check Gmail app password if using Gmail
-
-### Error Codes
-- 400: Bad Request (validation error)
-- 401: Unauthorized (invalid credentials)
-- 403: Forbidden (insufficient permissions)
-- 404: Not Found (resource doesn't exist)
-- 500: Internal Server Error (server issue)
-
-## Future Enhancements
-
-- Mobile app (React Native)
-- Advanced analytics dashboard
-- AI-powered issue categorization
-- Multi-tenant support
-- Offline mode (PWA)
-- Integration with existing systems
-
-## Support
-
-For technical support or questions, please refer to the codebase or create an issue in the repository.
+LumaFix simplifies IT issue management on campus. Follow this manual for efficient use of the system. Thank you for using LumaFix!
