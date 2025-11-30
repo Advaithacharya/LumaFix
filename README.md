@@ -1,143 +1,205 @@
-# LumaFix - Smart Campus IT Helpdesk System
+# LumaFix
 
-LumaFix is a comprehensive IT helpdesk solution designed for campus environments. It enables instant issue reporting and resolution with user-friendly interfaces, real-time alerts, and automated notifications. The system supports three user roles: Admin, IT Staff, and Reporter (students, lecturers, and other staff).
+A full-stack web application for managing IT support reports. Reporters can submit detailed reports with images, assign them to IT personnel, and track progress. IT staff can view, update, and resolve reports with real-time notifications.
 
 ## Features
 
-- **Role-Based Access Control**: Secure login for Admin, IT Staff, and Reporters.
-- **Instant Issue Reporting**: Reporters can submit IT issues with details, photos, and priority levels.
-- **Automated Alerts**: Voice calls to IT Staff via Twilio for unresolved issues, repeating every 30 minutes.
-- **Real-Time Updates**: Socket.io integration for live notifications.
-- **Email Notifications**: Password resets and user credentials sent via email.
-- **Dashboard Management**: Role-specific dashboards for viewing and managing reports.
-- **Profile Management**: Users can update personal information and reset passwords.
-- **Forgot Password**: Secure password recovery via email.
+- **User Roles**: Reporter and IT personnel with role-based access
+- **Report Submission**: Submit reports with images, location details, and priority levels
+- **Image Uploads**: Support for up to 5 images per report
+- **Real-time Notifications**: Socket.io-powered live updates
+- **Twilio Integration**: Automated calls to IT personnel for new assignments
+- **Responsive Design**: Mobile-friendly UI built with Tailwind CSS
+- **Authentication**: JWT-based secure login
+- **Dashboard**: Separate dashboards for reporters and IT staff
 
 ## Tech Stack
 
-### Backend
-- **Node.js** with **Express.js**
-- **MongoDB** with **Mongoose**
-- **Twilio** for voice alerts
-- **Nodemailer** for email services
-- **Socket.io** for real-time communication
-- **AWS S3** for file uploads
-- **JWT** for authentication
-- **Rate Limiting** and security middleware
-
 ### Frontend
-- **React** with **Vite**
-- **Tailwind CSS** for styling
-- **Framer Motion** for animations
-- **React Query** for data fetching
-- **React Router** for navigation
+- React 18
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Socket.io Client
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB with Mongoose
+- Multer (file uploads)
+- Socket.io
+- JWT Authentication
+- Twilio (voice calls)
+- AWS S3 (optional for production file storage)
+
+## Prerequisites
+
+- Node.js (v16 or higher)
+- MongoDB (local or Atlas)
+- Git
 
 ## Installation
 
-### Prerequisites
-- Node.js >= 18
-- MongoDB (local or cloud instance)
-- AWS S3 bucket (for file uploads)
-- Twilio account (for voice calls)
-- Email service (e.g., Gmail SMTP for Nodemailer)
-
-### Backend Setup
-1. Navigate to the `backend` directory:
+1. **Clone the repository**
    ```bash
-   cd backend
+   git clone https://github.com/Advaithacharya/LumaFix.git
+   cd LumaFix
    ```
 
-2. Install dependencies:
+2. **Backend Setup**
    ```bash
+   cd backend
    npm install
    ```
 
-3. Create a `.env` file with the following variables:
+   Create a `.env` file in the backend directory:
    ```
+   NODE_ENV=development
    PORT=4000
-   MONGO_URI=mongodb://localhost:27017/lumafix
-   JWT_SECRET=your_jwt_secret
+   DB_URL=mongodb://localhost:27017/lumafix
+   JWT_SECRET=your_jwt_secret_here
    CORS_ORIGIN=http://localhost:5173
    TWILIO_ACCOUNT_SID=your_twilio_sid
    TWILIO_AUTH_TOKEN=your_twilio_token
    TWILIO_PHONE_NUMBER=your_twilio_number
-   EMAIL_HOST=smtp.gmail.com
-   EMAIL_PORT=587
-   EMAIL_USER=your_email@gmail.com
-   EMAIL_PASS=your_email_password
-   AWS_ACCESS_KEY_ID=your_aws_key
-   AWS_SECRET_ACCESS_KEY=your_aws_secret
-   AWS_REGION=your_aws_region
-   S3_BUCKET_NAME=your_s3_bucket
+   ENABLE_S3=false
    ```
 
-4. Seed the database (optional):
+3. **Frontend Setup**
    ```bash
-   npm run seed
-   ```
-
-5. Start the backend server:
-   ```bash
-   npm run dev
-   ```
-
-### Frontend Setup
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-   ```bash
+   cd ../frontend
    npm install
    ```
 
-3. Start the development server:
-   ```bash
-   npm run dev
+   Create a `.env` file in the frontend directory:
+   ```
+   VITE_API_BASE=http://localhost:4000
+   VITE_WS_BASE=ws://localhost:4000
    ```
 
-The application will be available at `http://localhost:5173`.
+4. **Database Setup**
+   - Start MongoDB locally or use MongoDB Atlas
+   - Update `DB_URL` in backend `.env` accordingly
+
+5. **Seed Data (Optional)**
+   ```bash
+   cd backend
+   npm run seed
+   ```
 
 ## Usage
 
-1. **Landing Page**: Visit the landing page and click "Login" or "Report an Issue".
-2. **Login**: Enter credentials provided by the Admin or IT Staff.
-3. **Admin Dashboard**: Manage IT Staff, view all reports, and update profile.
-4. **IT Staff Dashboard**: View assigned reports, manage reporters, and update profile.
-5. **Reporter Dashboard**: View personal reports, create new issues, and trigger alerts.
+1. **Start the Backend**
+   ```bash
+   cd backend
+   npm start
+   ```
 
-## API Documentation
+2. **Start the Frontend**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
 
-The backend provides RESTful APIs for all operations. Key endpoints include:
-- `/api/auth/login` - User login
-- `/api/reports` - Report management
-- `/api/users` - User management (Admin/IT only)
-- `/api/notifications` - Notification handling
+3. **Access the Application**
+   - Open http://localhost:5173 in your browser
+   - Register/Login as a reporter or IT personnel
+   - Submit reports with images
+   - View and manage reports
 
-## Testing
+## API Endpoints
 
-Run tests for both backend and frontend:
-```bash
-# Backend
-cd backend && npm test
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - User registration
 
-# Frontend
-cd frontend && npm test
+### Reports
+- `GET /api/reports` - Get all reports (role-based)
+- `POST /api/reports` - Create new report with images
+- `GET /api/reports/:id` - Get report details
+- `POST /api/reports/:id/resolve` - Resolve report
+- `POST /api/reports/:id/call-it` - Call IT personnel
+
+### Admin
+- `GET /api/admin/users` - Manage users
+- `GET /api/admin/reports` - All reports
+
+## Deployment
+
+### Render Deployment
+
+1. **Backend Web Service**
+   - Service Type: Web Service
+   - Environment: Node
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Environment Variables: Set all required vars (DB_URL, JWT_SECRET, etc.)
+
+2. **Frontend Static Site**
+   - Service Type: Static Site
+   - Build Command: `npm run build`
+   - Publish Directory: `dist`
+   - Environment Variables:
+     - `VITE_API_BASE`: Your backend URL (e.g., `https://your-backend.onrender.com`)
+
+3. **Database**
+   - Use Render's MongoDB or MongoDB Atlas
+   - Update `DB_URL` in backend environment variables
+
+### Production Considerations
+
+- **File Storage**: Enable S3 for persistent image storage
+- **Environment Variables**: Set `NODE_ENV=production`
+- **CORS**: Update `CORS_ORIGIN` to your frontend domain
+- **HTTPS**: Ensure all communications are secure
+
+## Project Structure
+
+```
+lumafix/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── scripts/
+│   ├── uploads/          # Local file storage
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── lib/
+│   │   └── styles.css
+│   ├── public/
+│   ├── index.html
+│   └── package.json
+├── uploads/              # Alternative upload directory
+└── README.md
 ```
 
 ## Contributing
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Commit changes.
-4. Push to the branch.
-5. Open a Pull Request.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Contact
+## Support
 
-For questions or support, please contact the development team.
+For support, email support@lumafix.com or create an issue in this repository.
+
+## Acknowledgments
+
+- Built with React and Express
+- UI inspired by modern design principles
+- Real-time features powered by Socket.io

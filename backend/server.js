@@ -9,6 +9,7 @@ const compression = require('compression');
 const morgan = require('morgan');
 const mongoSanitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
+const path = require('path');
 
 const connectDB = require('./src/config/db');
 const { registerJobs } = require('./src/jobs/scheduler');
@@ -40,7 +41,7 @@ async function start() {
   app.use(mongoSanitize());
   app.use(xss());
 
-app.use('/uploads', express.static('uploads'));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api', apiRouter);
 
 app.get('/twilio-alert', (req, res) => {
